@@ -202,15 +202,15 @@ export default function AdminShell({
       <aside
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        className={`sticky top-0 z-40 hidden h-screen shrink-0 flex-col justify-between border-r border-slate-200/80 bg-white transition-all duration-200 ease-out md:flex print:hidden ${
+        className={`z-40 hidden h-full shrink-0 flex-col justify-between border-r border-slate-200/80 bg-white transition-all duration-200 ease-out md:flex print:hidden ${
           expanded ? "w-64 shadow-xl shadow-slate-200/50" : "w-[72px]"
         }`}
       >
-        <div className="flex flex-1 flex-col overflow-x-hidden overflow-y-auto p-3">
+        <div className="flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto p-3">
           {/* Brand */}
           <Link
             href="/dashboard"
-            className={`mb-5 flex items-center py-1 ${expanded ? "gap-3 px-2" : "justify-center"}`}
+            className={`mb-3 flex items-center py-0.5 ${expanded ? "gap-3 px-2" : "justify-center"}`}
           >
             <img
               src="/images/logo.jpg"
@@ -266,7 +266,7 @@ export default function AdminShell({
       {/* Main Content Area (Container-Fluid) */}
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden print:block print:overflow-visible">
         {/* Premium Top Admin Header (Locked at top) */}
-        <header className="z-30 flex h-14 w-full shrink-0 items-center justify-between border-b border-slate-200/80 bg-white px-4 shadow-2xs sm:px-6 print:hidden">
+        <header className="z-30 flex h-12 w-full shrink-0 items-center justify-between border-b border-slate-200/80 bg-white px-4 shadow-2xs sm:px-6 print:hidden">
           <div className="flex items-center gap-3">
             {/* Mobile Hamburger */}
             <button
