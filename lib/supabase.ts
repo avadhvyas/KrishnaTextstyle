@@ -21,10 +21,12 @@ export const db = cache(async () => {
   });
 });
 
-let adminClient: ReturnType<typeof createClient> | null = null;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let adminClient: ReturnType<typeof createClient<any>> | null = null;
 export const admin = () => {
   if (!adminClient) {
-    adminClient = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    adminClient = createClient<any>(url, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
       auth: { persistSession: false },
     });
   }
