@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useOptimistic, useState, useTransition } from "react";
 import { Check, Eraser, Loader2, Sparkles } from "lucide-react";
 import { STATUS_META, type AttStatus } from "@/lib/attendance";
 
@@ -40,6 +40,24 @@ export default function AttendanceCalendar({
   const [note, setNote] = useState("");
   const [busyDate, setBusyDate] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
+  const [optimisticDays, applyOptimistic] = useOptimistic(
+    days,
+    (
+      state: CalendarDayInfo[],
+      update: { date: string; status: AttStatus | null; inTime: string | null; outTime: string | null; note: string | null }
+    ) =>
+      state.map((item) =>
+        item.date === update.date
+          ? {
+              ...item,
+              status: update.status,
+              inTime: update.inTime,
+              outTime: update.outTime,
+              note: update.note,
+            }
+          : item
+      )
+  );
 
   useEffect(() => {
     setNote("");
@@ -58,9 +76,17 @@ export default function AttendanceCalendar({
     fd.set("punch_in_time", inTime);
     fd.set("punch_out_time", outTime);
     fd.set("note", note);
+    const currentNote = note.trim() || null;
     startTransition(async () => {
-      await onMarkDay(fd);
+      applyOptimistic({
+        date: d.date,
+        status: nextStatus === "CLEAR" ? null : nextStatus,
+        inTime: nextStatus === "P" || nextStatus === "HD" ? inTime : null,
+        outTime: nextStatus === "P" || nextStatus === "HD" ? outTime : null,
+        note: nextStatus === "CLEAR" ? null : currentNote,
+      });
       setNote("");
+      await onMarkDay(fd);
       setBusyDate(null);
     });
   };
@@ -201,7 +227,7 @@ export default function AttendanceCalendar({
             <div key={`blank-${b}`} className="min-h-[56px] rounded-lg bg-slate-50/50 sm:min-h-[82px] sm:rounded-xl" />
           ))}
 
-          {days.map((d) => {
+          {optimisticDays.map((d) => {
             const meta = d.status ? STATUS_META[d.status] : null;
             const isLoading = busyDate === d.date;
             return (
