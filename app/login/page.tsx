@@ -3,8 +3,7 @@ import { db } from "@/lib/supabase";
 import LoginForm from "./login-form";
 import { PwaInstallButton } from "../pwa-install";
 
-const BG_URL =
-  "https://image.made-in-china.com/2f0j00CqlWnJQswjYN/Water-Jet-Loom-Modern-Hydraulic-Weaving-Machine-for-Textiles-Company-From-Haijia-Water-Jet-Loom-Manufacturer.webp";
+const BG_URL = "/images/login-bg.webp";
 
 async function login(f: FormData) {
   "use server";
