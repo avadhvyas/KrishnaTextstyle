@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { db } from "@/lib/supabase";
 import LoginForm from "./login-form";
+import { PwaInstallButton } from "../pwa-install";
 
 const BG_URL =
   "https://image.made-in-china.com/2f0j00CqlWnJQswjYN/Water-Jet-Loom-Modern-Hydraulic-Weaving-Machine-for-Textiles-Company-From-Haijia-Water-Jet-Loom-Manufacturer.webp";
@@ -51,6 +52,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
         </div>
 
         <LoginForm action={login} error={error} />
+        <PwaInstallButton variant="login" />
       </div>
     </div>
   );

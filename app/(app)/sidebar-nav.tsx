@@ -21,6 +21,7 @@ import {
   X,
 } from "lucide-react";
 import { useState } from "react";
+import { PwaInstallButton } from "../pwa-install";
 
 export type NavMenu = {
   id: number;
@@ -186,7 +187,8 @@ export default function AdminShell({
                 onNavigate={() => setMobileOpen(false)}
               />
             </div>
-            <div className="mt-4 border-t border-slate-100 pt-3">
+            <div className="mt-4 space-y-2 border-t border-slate-100 pt-3">
+              <PwaInstallButton variant="drawer" />
               <form action={logoutAction}>
                 <button type="submit" className="btn btn-secondary w-full justify-center py-2 text-xs">
                   <LogOut className="h-3.5 w-3.5" />
@@ -305,6 +307,7 @@ export default function AdminShell({
           </div>
 
           <div className="flex items-center gap-3">
+            <PwaInstallButton variant="header" />
             <div className="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600 sm:flex">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
               {userName}

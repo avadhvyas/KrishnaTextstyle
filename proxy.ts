@@ -17,4 +17,8 @@ export async function proxy(req: NextRequest) {
   if (!user && req.nextUrl.pathname !== "/login") return NextResponse.redirect(new URL("/login", req.url));
   return res;
 }
-export const config = { matcher: ["/((?!_next|favicon.ico|icon.jpg|images/).*)"] };
+export const config = {
+  matcher: [
+    "/((?!_next|favicon.ico|icon.jpg|images/|icons/|manifest.webmanifest|sw.js).*)",
+  ],
+};
