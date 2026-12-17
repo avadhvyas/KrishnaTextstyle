@@ -87,6 +87,7 @@ function MenuTree({
             {m.route ? (
               <Link
                 href={m.route}
+                prefetch={true}
                 onClick={onNavigate}
                 title={!expanded ? m.menu_name : undefined}
                 className={`group flex items-center rounded-xl py-2.5 text-sm font-medium transition-all ${

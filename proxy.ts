@@ -13,8 +13,8 @@ export async function proxy(req: NextRequest) {
       },
     },
   });
-  const { data: { user } } = await s.auth.getUser();
-  if (!user && req.nextUrl.pathname !== "/login") return NextResponse.redirect(new URL("/login", req.url));
+  const { data: { session } } = await s.auth.getSession();
+  if (!session?.user && req.nextUrl.pathname !== "/login") return NextResponse.redirect(new URL("/login", req.url));
   return res;
 }
 export const config = {
